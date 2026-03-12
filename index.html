@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELECTRICITY CONSUMPTION CLASSIFIER</title>
+
+    <style>
+       body{
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: center;
+        margin-top:80px;
+        background-color: darksalmon;
+       }
+
+       .container{
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            margin: 0;
+            border: 1px solid black;
+
+
+       }
+  
+       input{
+
+        padding: 6px;
+        width:80%;
+        margin-bottom: 10px;
+       }
+
+        button{
+            padding: 8px 15px;
+
+        }
+            
+           .output{
+             margin-top: 15px;
+             text-align: left;
+
+           }
+    </style>
+
+</head>
+<body>
+    
+  <div class="container">
+       <h2>Electricity Consumption Classifier</h2>
+       <input type="number" id="consumption" placeholder="Enter Consumption (kWh)">
+              <br>
+
+              <button onclick="classifyConsumption()"> CLASSIFY </button>
+              <div class="output">
+                <p id="level"> </p>
+                <p id="classification"></p>
+              </div>
+
+
+  </div>
+  
+  <script>
+      function classifyConsumption(){
+           var consumption = document.getElementById("consumption").value
+
+           if(consumption === ""){
+            alert("Please enter consumption value")
+            return;
+
+           }
+
+           consumption = Number(consumption)
+           var consumptionLevel = "";
+
+           if(consumption <= 100){
+            consumptionLevel = "Level: LOW"
+
+           }else if(consumption <= 300){
+            consumptionLevel = "Level: MODERATE"
+           }else if(consumption <= 600){
+            consumptionLevel = "Level: HIGH"
+           }else{
+            consumptionLevel = "Level: VERY HIGH"
+           }
+
+             var classification = "";
+             if(consumption <= 100){
+                classification = "Category: Energy Efficient";
+
+             }else if(consumption <= 300){
+                classification = "Category: Normal Usage";
+             }else if(consumption <= 600){
+                classification = "Category: High Usage";
+             }else{
+                classification = "Category: Excessive Usage";
+             }
+
+             var recommendation = "";
+
+             switch(consumptionLevel){
+                case "Level: LOW":
+                    recommendation = "Recommendation: Excellent consumption management";
+                    break;
+                    case "Level: MODERATE":
+                        recommendation = "Recommendation: Good usage, maintain efficiency";
+                        break;
+                        case "Level: HIGH":
+                            recommendation = "Recommendation: Consider reducing usage";
+                            break;
+                            default:
+                                recommendation = "Recommendation: Urgent steps needed to reduce consumption"
+                            
+             }
+
+             document.getElementById("level").innerHTML = consumptionLevel;
+             document.getElementById("classification").innerHTML = classification + " | " + recommendation;
+
+      }
+  </script>
+
+
+
+</body>
+</html>
